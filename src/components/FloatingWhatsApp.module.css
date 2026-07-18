@@ -1,0 +1,156 @@
+.widgetContainer {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Hover boundary activation */
+.widgetContainer:hover .popup {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.popup {
+  position: absolute;
+  bottom: 66px;
+  right: 0;
+  width: 260px;
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg), 0 10px 30px rgba(19, 46, 82, 0.1);
+  border: 1px solid rgba(19, 46, 82, 0.08);
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  visibility: hidden;
+  transition: opacity 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              visibility 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Invisible bridge element to prevent hover loss when moving cursor from button to popup */
+.popup::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background-color: transparent;
+  pointer-events: auto;
+}
+
+.popupTitle {
+  font-family: var(--font-headings);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(19, 46, 82, 0.06);
+  padding-bottom: 8px;
+}
+
+.linksContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.channelLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-smooth);
+}
+
+.channelLink:hover {
+  color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+.dotIndicator {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-accent);
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(208, 158, 56, 0.6);
+}
+
+.floatingButton {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-accent);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-lg), 0 8px 24px rgba(208, 158, 56, 0.3);
+  transition: var(--transition-bounce);
+  position: relative;
+  z-index: 10;
+}
+
+.floatingButton:hover {
+  transform: scale(1.06) rotate(5deg);
+  background-color: var(--color-accent-hover);
+}
+
+.whatsappIcon {
+  width: 28px;
+  height: 28px;
+}
+
+.pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  opacity: 0.4;
+  z-index: -1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .widgetContainer {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .popup {
+    width: 240px;
+    bottom: 64px;
+  }
+}

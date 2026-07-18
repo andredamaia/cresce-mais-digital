@@ -1,0 +1,230 @@
+.about {
+  background-color: var(--color-bg-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.textSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.divider {
+  width: 60px;
+  height: 4px;
+  background-color: var(--color-accent);
+  margin-bottom: 28px;
+  border-radius: 2px;
+}
+
+.paragraph {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text-body);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.paragraph strong {
+  color: var(--color-primary);
+}
+
+/* Metrics Styles */
+.metrics {
+  display: flex;
+  gap: 40px;
+  margin-top: 30px;
+  width: 100%;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.metricNumber {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: 8px;
+  font-family: var(--font-headings);
+  position: relative;
+  display: inline-block;
+}
+
+.metricLabel {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-body);
+}
+
+/* Visual Value Cards Grid */
+.visualSide {
+  width: 100%;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  background-color: var(--color-bg-white);
+  padding: 32px 24px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-bounce);
+  border: 1px solid rgba(11, 25, 44, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background-color: var(--color-bg-white);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(241, 196, 15, 0.2);
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  transition: var(--transition-smooth);
+}
+
+.card h4 {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-body);
+  line-height: 1.6;
+}
+
+/* Card Icon Colors */
+.cardStrategy .cardIcon {
+  background-color: rgba(30, 62, 98, 0.1);
+  color: var(--color-primary-light);
+}
+
+.cardDesign .cardIcon {
+  background-color: rgba(241, 196, 15, 0.15);
+  color: #B7950B;
+}
+
+.cardTech .cardIcon {
+  background-color: rgba(30, 62, 98, 0.1);
+  color: var(--color-primary-light);
+}
+
+.cardGrowth .cardIcon {
+  background-color: rgba(241, 196, 15, 0.15);
+  color: #B7950B;
+}
+
+.card:hover .cardIcon {
+  transform: scale(1.1);
+}
+
+.svgIcon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Offset for floating effect grid */
+.cardStrategy, .cardTech {
+  transform: translateY(-15px);
+}
+
+.cardDesign, .cardGrowth {
+  transform: translateY(15px);
+}
+
+.cardStrategy:hover {
+  transform: translateY(-23px);
+}
+
+.cardTech:hover {
+  transform: translateY(-23px);
+}
+
+.cardDesign:hover {
+  transform: translateY(7px);
+}
+
+.cardGrowth:hover {
+  transform: translateY(7px);
+}
+
+/* Responsive Rules */
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  
+  .cardStrategy, .cardTech, .cardDesign, .cardGrowth {
+    transform: none;
+  }
+  
+  .cardStrategy:hover, .cardTech:hover, .cardDesign:hover, .cardGrowth:hover {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 576px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .metrics {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}

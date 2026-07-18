@@ -1,0 +1,215 @@
+.howWeWork {
+  background-color: var(--color-bg-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.divider {
+  width: 60px;
+  height: 4px;
+  background-color: var(--color-accent);
+  margin-bottom: 24px;
+  border-radius: 2px;
+}
+
+.sectionTagline {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+
+/* Timeline/Grid Layout */
+.timelineWrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Horizontal Line (Desktop) */
+.progressLine {
+  position: absolute;
+  top: 30px; /* Center of the 60px badge */
+  left: 12.5%; /* Centered between card centers */
+  width: 75%;
+  height: 4px;
+  background-color: var(--color-bg-light);
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.progressLineActive {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  border-radius: 10px;
+  opacity: 0.8;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Individual Step Cards */
+.stepCard {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepHeader {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+  width: 100%;
+}
+
+.numberBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+  font-family: var(--font-headings);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  box-shadow: 0 4px 15px rgba(11, 25, 44, 0.2);
+  transition: var(--transition-bounce);
+  border: 4px solid var(--color-bg-white);
+  z-index: 5;
+}
+
+.stepCard:hover .numberBadge {
+  transform: scale(1.15);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  box-shadow: 0 4px 20px rgba(241, 196, 15, 0.4);
+}
+
+.stepTitle {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.stepDescription {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-body);
+  line-height: 1.6;
+  max-width: 250px;
+}
+
+/* Responsive Rules */
+@media (max-width: 992px) {
+  .progressLine {
+    display: none;
+  }
+  
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .stepCard {
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+    gap: 24px;
+    background-color: var(--color-bg-white);
+    padding: 30px 24px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(11, 25, 44, 0.02);
+    transition: var(--transition-smooth);
+  }
+  
+  .stepCard:hover {
+    transform: translateX(5px);
+    background-color: var(--color-bg-white);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(241, 196, 15, 0.2);
+  }
+  
+  .stepHeader {
+    margin-bottom: 0;
+    width: auto;
+    flex-shrink: 0;
+  }
+  
+  .stepDescription {
+    max-width: 100%;
+  }
+  
+  /* Vertical dashed connection line mock on mobile */
+  .stepCard:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 54px; /* Centered with the badge */
+    top: 84px;
+    width: 2px;
+    height: 46px;
+    border-left: 2px dashed var(--color-text-muted);
+    opacity: 0.3;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .stepCard {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .stepCard:not(:last-child)::after {
+    display: none;
+  }
+  
+  .stepHeader {
+    margin-bottom: 16px;
+  }
+  
+  .stepDescription {
+    margin: 0 auto;
+  }
+}

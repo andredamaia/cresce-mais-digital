@@ -1,0 +1,32 @@
+.animatedSection {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform, opacity;
+}
+
+.fadeUp {
+  transform: translateY(40px);
+}
+
+.fadeDown {
+  transform: translateY(-40px);
+}
+
+.fadeLeft {
+  transform: translateX(40px);
+}
+
+.fadeRight {
+  transform: translateX(-40px);
+}
+
+.fadeInOnly {
+  transform: none;
+}
+
+/* End/Active state when visible in viewport */
+.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}

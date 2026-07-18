@@ -1,0 +1,217 @@
+.plans {
+  background-color: var(--color-bg-white);
+  position: relative;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary-light);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.divider {
+  width: 60px;
+  height: 4px;
+  background-color: var(--color-accent);
+  margin-top: 20px;
+  border-radius: 2px;
+}
+
+.sectionTagline {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+
+/* Pricing Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+  margin-top: 40px;
+}
+
+.card {
+  background-color: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  padding: 40px 30px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(11, 25, 44, 0.05);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: var(--transition-bounce);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Highlighted Popular Card styles */
+.popularCard {
+  border: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.03);
+}
+
+.popularCard:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: var(--shadow-lg), 0 10px 30px rgba(11, 25, 44, 0.1);
+}
+
+.popularBadge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(241, 196, 15, 0.35);
+  white-space: nowrap;
+}
+
+.cardHeader {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.planName {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.planTagline {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-body);
+  line-height: 1.5;
+  min-height: 36px;
+}
+
+.planDivider {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-accent);
+  margin: 20px auto 0;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex-grow: 1;
+}
+
+.featureItem {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-body);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.4;
+}
+
+.featureCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-circle);
+  background-color: rgba(241, 196, 15, 0.15);
+  color: var(--color-accent-hover);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkIcon {
+  width: 10px;
+  height: 10px;
+}
+
+.planBtn {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-bounce);
+  text-align: center;
+}
+
+.regularBtn {
+  color: var(--color-primary);
+  background-color: var(--color-bg-light);
+  border: 1px solid rgba(11, 25, 44, 0.1);
+}
+
+.regularBtn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(11, 25, 44, 0.15);
+}
+
+.popularBtn {
+  color: var(--color-primary);
+  background-color: var(--color-accent);
+  box-shadow: 0 4px 14px rgba(241, 196, 15, 0.3);
+}
+
+.popularBtn:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: 0 6px 20px rgba(241, 196, 15, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Responsive Rules */
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 480px;
+    margin: 40px auto 0;
+  }
+  
+  .popularCard {
+    transform: none;
+  }
+  
+  .popularCard:hover {
+    transform: translateY(-8px);
+  }
+}

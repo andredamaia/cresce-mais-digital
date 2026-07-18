@@ -1,0 +1,145 @@
+.footer {
+  background-color: var(--color-bg-white);
+  padding: 60px 0 40px;
+  border-top: 1px solid rgba(19, 46, 82, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  object-fit: contain;
+}
+
+.navLinks {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.navLink {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+  transition: var(--transition-smooth);
+}
+
+.navLink:hover {
+  color: var(--color-accent);
+}
+
+.socials {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.socialLink {
+  color: var(--color-primary);
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.socialLink:hover {
+  color: var(--color-accent);
+}
+
+.socialIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.dividerLine {
+  height: 1px;
+  background-color: rgba(19, 46, 82, 0.08);
+  margin: 30px 0;
+  width: 100%;
+}
+
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.copyright {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  color: #68809A;
+  line-height: 1.5;
+}
+
+.cnpj {
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+
+.contactMinimal {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dot {
+  color: #68809A;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .footer {
+    padding: 50px 0 30px;
+  }
+  
+  .topRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  
+  .navLinks {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+  
+  .bottomRow {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .contactMinimal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .dot {
+    display: none;
+  }
+}
